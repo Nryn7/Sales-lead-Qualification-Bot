@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="AI-Powered Sales Lead Qualification Chatbot - Get personalized assistance and qualification">
+    <title>AI Chatbot | Lead Qualification Bot</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <div class="container">
+            <!-- Back Navigation -->
+            <div style="margin-bottom: 2rem;">
+                <a href="index.html" class="btn btn-secondary btn-sm">
+                    ← Back to Application Form
+                </a>
+            </div>
+
+            <!-- Chat Container -->
+            <div class="chat-container card" style="padding: 0;">
+                <!-- Chat Header -->
+                <div class="chat-header">
+                    <h2>AI Sales Assistant</h2>
+                    <p style="color: rgba(255,255,255,0.9); margin: 0.5rem 0 0 0; font-size: 0.875rem;">
+                        Your intelligent companion for sales qualification and support
+                    </p>
+
+                    <!-- Mode Toggle -->
+                    <div class="chat-mode-toggle">
+                        <button class="mode-btn active" data-mode="qualification">
+                            🎯 Lead Qualification
+                        </button>
+                        <button class="mode-btn" data-mode="companion">
+                            💬 General Assistant
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chat Messages -->
+                <div id="chatMessages" class="chat-messages">
+                    <!-- Messages will be dynamically inserted here -->
+                </div>
+
+                <!-- Chat Input Area -->
+                <div class="chat-input-area">
+                    <div id="apiKeyPrompt" class="hidden" style="margin-bottom: 1rem;">
+                        <div class="alert alert-info">
+                            <strong>🔑 API Key Required</strong>
+                            <p style="margin: 0.5rem 0;">Please enter your OpenAI API key to start chatting. Your key
+                                will be stored securely in your browser.</p>
+                            <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                                <input type="password" id="apiKeyInput" class="form-input" placeholder="sk-..."
+                                    style="flex: 1; margin: 0;">
+                                <button id="saveApiKeyBtn" class="btn btn-primary">
+                                    Save Key
+                                </button>
+                            </div>
+                            <p style="margin: 0.5rem 0 0 0; font-size: 0.75rem; opacity: 0.8;">
+                                Get your API key from <a href="https://platform.openai.com/api-keys" target="_blank"
+                                    style="color: white; text-decoration: underline;">OpenAI Platform</a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-wrapper">
+                        <input type="text" id="chatInput" class="chat-input" placeholder="Type your message...">
+                        <button id="sendBtn" class="send-btn">
+                            Send
+                        </button>
+                    </div>
+
+                    <div style="margin-top: 0.5rem; text-align: center;">
+                        <button id="clearChatBtn" class="btn btn-secondary btn-sm" style="font-size: 0.75rem;">
+                            Clear Conversation
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Card -->
+            <div class="card" style="margin-top: 2rem; text-align: center;">
+                <h3 style="margin-bottom: 1rem;">How It Works</h3>
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; text-align: left;">
+                    <div>
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎯</div>
+                        <h4 style="color: var(--color-primary-light); margin-bottom: 0.5rem;">Lead Qualification Mode
+                        </h4>
+                        <p style="font-size: 0.875rem; color: var(--color-text-muted);">
+                            Our AI asks targeted questions to understand your business needs, budget, timeline, and
+                            decision-making process.
+                        </p>
+                    </div>
+                    <div>
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">💬</div>
+                        <h4 style="color: var(--color-primary-light); margin-bottom: 0.5rem;">Companion Mode</h4>
+                        <p style="font-size: 0.875rem; color: var(--color-text-muted);">
+                            Get answers to general questions about sales processes, best practices, and our services.
+                        </p>
+                    </div>
+                    <div>
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔒</div>
+                        <h4 style="color: var(--color-primary-light); margin-bottom: 0.5rem;">Secure & Private</h4>
+                        <p style="font-size: 0.875rem; color: var(--color-text-muted);">
+                            Your conversations are private and never shared. The chatbot is ready to use immediately.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="env-loader.js"></script>
+    <script src="config.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+
+</html>
